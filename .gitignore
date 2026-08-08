@@ -1,0 +1,5 @@
+.env
+__pycache__/
+*.pyc
+ultimas_ofertas.json
+config.yaml

@@ -1,0 +1,103 @@
+# ============================================================
+#  telegram-job-radar-bot — Configuración de perfil y filtros
+# ============================================================
+#  Editá este archivo para adaptar el bot a TU perfil.
+#  No hace falta tocar el código: todo se controla desde acá.
+# ============================================================
+
+perfil:
+  # Quién sos y qué firma usan las respuestas del bot
+  nombre: "Diego Caruso"
+  titulo: "Sysadmin / DevOps"
+  github: "https://github.com/dcarus00"
+  # Resumen breve que el bot usa en /perfil (opcional)
+  resumen: "Sysadmin Linux con 7+ años de experiencia. Automatización, monitoreo, CI/CD, cloud."
+
+# ------------------------------------------------------------
+# Búsquedas que el bot ejecuta en Workana (una por query)
+# ------------------------------------------------------------
+busquedas:
+  - "sysadmin"
+  - "devops"
+  - "linux"
+  - "docker"
+  - "servidor"
+  - "aws"
+  - "monitoreo"
+  - "kubernetes"
+
+# ------------------------------------------------------------
+# Filtro de stack: una oferta es RELEVANTE si su título o
+# descripción menciona AL MENOS UNA keyword de "incluir"...
+# ------------------------------------------------------------
+filtros:
+  incluir:
+    - "linux"
+    - "devops"
+    - "sysadmin"
+    - "docker"
+    - "kubernetes"
+    - "terraform"
+    - "ansible"
+    - "aws"
+    - "servidor"
+    - "server"
+    - "nginx"
+    - "monitoreo"
+    - "monitoring"
+    - "zabbix"
+    - "grafana"
+    - "prometheus"
+    - "infraestructura"
+    - "redes"
+    - "firewall"
+    - "bash"
+    - "script"
+    - "automatizacion"
+    - "backup"
+    - "ci/cd"
+    - "vpn"
+
+  # ...y NO menciona ninguna de estas (descarte automático)
+  excluir:
+    - "wordpress"
+    - "woocommerce"
+    - "shopify"
+    - "laravel"
+    - "odoo"
+    - "power platform"
+    - "diseño web"
+    - "landing page"
+    - "react native"
+    - "flutter"
+    - "computer vision"
+    - "vision por computadora"
+    - "machine learning"
+    - "frontend"
+    - "videojuego"
+    - "unity"
+
+# ------------------------------------------------------------
+# Presupuesto mínimo en USD para considerar la oferta (0 = sin filtro)
+# ------------------------------------------------------------
+presupuesto_minimo_usd: 0
+
+# ------------------------------------------------------------
+# Plataforma
+# ------------------------------------------------------------
+workana:
+  url_base: "https://www.workana.com/jobs?language=es&query="
+  # Cantidad máxima de ofertas relevadas por query
+  max_por_busqueda: 10
+
+# ------------------------------------------------------------
+# Comportamiento del bot
+# ------------------------------------------------------------
+bot:
+  # Archivo donde se guardan las últimas ofertas encontradas
+  archivo_ofertas: "ultimas_ofertas.json"
+  # Intervalo (minutos) del radar automático en segundo plano.
+  # 0 = desactivado (solo responde a comandos manuales)
+  radar_automatico_minutos: 0
+  # Avisar solo ofertas NUEVAS (no repetir las ya enviadas)
+  solo_nuevas: true

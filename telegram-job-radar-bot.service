@@ -1,0 +1,17 @@
+[Unit]
+Description=Telegram Job Radar Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Ajustá el usuario y la ruta a tu instalación
+User=diego
+WorkingDirectory=/opt/telegram-job-radar-bot
+ExecStart=/opt/telegram-job-radar-bot/venv/bin/python bot.py
+Restart=always
+RestartSec=10
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
